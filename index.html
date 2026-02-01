@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animals</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link href="./css/output.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="js-main-loader fixed inset-0 bg-neutral-primary z-[9999999999]">
+      <div
+        class="w-full h-full bg-neutral-primary/95 z-10 gap-2 flex items-center justify-center flex-col"
+      >
+        <div class="flex-col gap-4 w-full flex items-center justify-center">
+          <div
+            class="w-20 h-20 border-4 border-transparent text-blue-400 text-4xl animate-spin flex items-center justify-center border-t-blue-400 rounded-full"
+          >
+            <div
+              class="w-16 h-16 border-4 border-transparent text-red-400 text-2xl animate-spin flex items-center justify-center border-t-red-400 rounded-full"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <nav
+        class="bg-neutral-primary sticky w-full z-20 top-0 start-0 border-b border-default"
+      >
+        <div
+          class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4"
+        >
+          <a
+            href="/index.html"
+            class="flex items-center space-x-3 rtl:space-x-reverse"
+          >
+            <img
+              src="https://flowbite.com/docs/images/logo.svg"
+              class="h-7"
+              alt="Flowbite Logo"
+            />
+            <span
+              class="self-center text-xl text-heading font-semibold whitespace-nowrap"
+              >Animals</span
+            >
+          </a>
+          <div
+            class="inline-flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse"
+          >
+            <a
+              href="/pages/login.html"
+              class="text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-3 py-2 focus:outline-none"
+            >
+              Login
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="py-3 max-w-[1440px]">
+      <div class="w-full min-h-[70px] flex items-center justify-end px-10">
+        <a
+          href="/pages/add.html"
+          class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none cursor-pointer"
+          >Qo'shish</a
+        >
+      </div>
+      <div
+        id="container"
+        class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 px-10 py-3"
+      ></div>
+    </main>
+
+    <dialog id="editModal">
+      <form id="form" class="w-full max-w-md mx-auto my-auto rounded-[12px]">
+        <!-- Modal content -->
+        <div
+          class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6"
+        >
+          <!-- Modal header -->
+          <div
+            class="flex items-center justify-between border-b border-default pb-4 md:pb-5"
+          >
+            <h3 class="text-lg font-medium text-heading">Edit product</h3>
+
+            <button
+              type="button"
+              class="text-body bg-transparent hover:bg-neutral-tertiary hover:text-heading rounded-base text-sm w-9 h-9 ms-auto inline-flex justify-center items-center"
+              onclick="document.getElementById('editModal').close()"
+            >
+              <svg
+                class="w-5 h-5"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18 17.94 6M18 18 6.06 6"
+                />
+              </svg>
+              <span class="sr-only">Close modal</span>
+            </button>
+          </div>
+
+          <!-- Modal body -->
+          <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+            <div class="col-span-2">
+              <label
+                for="edit-name"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Name</label
+              >
+              <input
+                id="edit-name"
+                type="text"
+                name="name"
+                placeholder="username"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-category"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Category</label
+              >
+              <select
+                id="edit-category"
+                name="category"
+                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+              >
+                <option value="Mammal">Mammal</option>
+                <option value="Reptile">Reptile</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-speed"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Speed</label
+              >
+              <input
+                id="edit-speed"
+                type="text"
+                name="speed"
+                placeholder="speed"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-soundText"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Sound</label
+              >
+              <input
+                id="edit-soundText"
+                type="text"
+                name="soundText"
+                placeholder="sound"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-year"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Year</label
+              >
+              <input
+                id="edit-year"
+                type="text"
+                name="year"
+                placeholder="year"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-weight"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Weight</label
+              >
+              <input
+                id="edit-weight"
+                type="text"
+                name="weight"
+                placeholder="weight"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-color"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Color</label
+              >
+              <input
+                id="edit-color"
+                type="text"
+                name="color"
+                placeholder="color"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-habitat"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >Habitat</label
+              >
+              <input
+                id="edit-habitat"
+                type="text"
+                name="habitat"
+                placeholder="habitat"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+              />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label
+                for="edit-isWild"
+                class="block mb-2.5 text-sm font-medium text-heading"
+                >isWild</label
+              >
+              <select
+                id="edit-isWild"
+                name="isWild"
+                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body"
+              >
+                <option value="true">Ha</option>
+                <option value="false">Yo'q</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Modal footer -->
+          <div
+            class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6"
+          >
+            <button
+              type="reset"
+              class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+            >
+              Tozalash
+            </button>
+
+            <button
+              type="submit"
+              class="inline-flex items-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+            >
+              Save changes
+            </button>
+
+            <button
+              type="button"
+              class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+              onclick="document.getElementById('editModal').close()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="cardTemp">
+      <li
+        class="js-card bg-neutral-primary-soft block p-6 py-3 pt-4 border border-default rounded-base shadow-xs hover:bg-neutral-secondary-medium w-full"
+      >
+        <h3 class="js-name text-[28px] font-bold"></h3>
+
+        <p><strong>Category:</strong> <span class="js-category"></span></p>
+        <p><strong>Speed:</strong> <span class="js-speed"></span></p>
+        <p><strong>Sound:</strong> <span class="js-sound"></span></p>
+        <p><strong>Age:</strong> <span class="js-year"></span></p>
+        <p><strong>Weight:</strong> <span class="js-weight"></span></p>
+        <p><strong>Color:</strong> <span class="js-color"></span></p>
+        <p><strong>Habitat:</strong> <span class="js-habitat"></span></p>
+        <p><strong>Is wild:</strong> <span class="js-isWild"></span></p>
+
+        <div class="actions flex items-center justify-end py-3 gap-x-[5px]">
+          <button
+            class="js-edit text-white bg-success box-border border border-transparent hover:bg-success-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm min-w-[120px] py-2.5 focus:outline-none cursor-pointer flex gap-x-1 items-center justify-center"
+          >
+            <svg
+              class="pointer-events-none text-gray-800 text-white"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="m14.304 4.844 2.852 2.852M7 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4.5m2.409-9.91a2.017 2.017 0 0 1 0 2.853l-6.844 6.844L8 14l.713-3.565 6.844-6.844a2.015 2.015 0 0 1 2.852 0Z"
+              />
+            </svg>
+
+            <span class="pointer-events-none">Edit</span>
+          </button>
+          <button
+            class="js-delete text-white bg-danger box-border border border-transparent hover:bg-danger-strong focus:ring-4 focus:ring-success-medium shadow-xs font-medium leading-5 rounded-base text-sm min-w-[120px] py-2.5 focus:outline-none cursor-pointer flex gap-x-1 items-center justify-center"
+          >
+            <svg
+              class="text-gray-800 text-white pointer-events-none"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z"
+              />
+            </svg>
+            <span class="pointer-events-none">Delete</span>
+          </button>
+        </div>
+      </li>
+    </template>
+    <script src="/node_modules/flowbite/dist/flowbite.min.js"></script>
+    <script type="module" src="/js/app.js"></script>
+    <script>
+      setTimeout(() => {
+        document.querySelector(".js-main-loader").classList.remove("flex");
+        document.querySelector(".js-main-loader").classList.add("hidden");
+      }, 2000);
+    </script>
+  </body>
+</html>

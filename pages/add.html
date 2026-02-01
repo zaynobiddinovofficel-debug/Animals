@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add</title>
+   <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <link href="/css/output.css" rel="stylesheet">
+</head>
+
+<body class="flex items-center justify-center w-full h-full">
+      <form id="form" class="w-full max-w-md mx-auto my-auto rounded-[12px] h-full flex items-center justify-center">
+        <!-- Modal content -->
+        <div class="relative bg-neutral-primary-soft border border-default rounded-base shadow-sm p-4 md:p-6">
+          <!-- Modal body -->
+          <div class="grid gap-4 grid-cols-2 py-4 md:py-6">
+            <div class="col-span-2">
+              <label for="edit-name" class="block mb-2.5 text-sm font-medium text-heading">Name</label>
+              <input id="edit-name" type="text" name="name" placeholder="username"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-category" class="block mb-2.5 text-sm font-medium text-heading">Category</label>
+              <select id="edit-category" name="category"
+                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+                <option value="Mammal">Mammal</option>
+                <option value="Reptile">Reptile</option>
+              </select>
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-speed" class="block mb-2.5 text-sm font-medium text-heading">Speed</label>
+              <input id="edit-speed" type="text" name="speed" placeholder="speed"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-soundText" class="block mb-2.5 text-sm font-medium text-heading">Sound</label>
+              <input id="edit-soundText" type="text" name="soundText" placeholder="sound"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-year" class="block mb-2.5 text-sm font-medium text-heading">Year</label>
+              <input id="edit-year" type="text" name="year" placeholder="year"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-weight" class="block mb-2.5 text-sm font-medium text-heading">Weight</label>
+              <input id="edit-weight" type="text" name="weight" placeholder="weight"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-color" class="block mb-2.5 text-sm font-medium text-heading">Color</label>
+              <input id="edit-color" type="text" name="color" placeholder="color"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-habitat" class="block mb-2.5 text-sm font-medium text-heading">Habitat</label>
+              <input id="edit-habitat" type="text" name="habitat" placeholder="habitat"
+                class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+            </div>
+
+            <div class="col-span-2 sm:col-span-1">
+              <label for="edit-isWild" class="block mb-2.5 text-sm font-medium text-heading">isWild</label>
+              <select id="edit-isWild" name="isWild"
+                class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+                <option value="true">Ha</option>
+                <option value="false">Yo'q</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Modal footer -->
+          <div class="flex items-center space-x-4 border-t border-default pt-4 md:pt-6">
+            <button type="reset"
+              class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+              Reset
+            </button>
+
+            <button type="submit"
+              class="inline-flex items-center text-white bg-brand hover:bg-brand-strong box-border border border-transparent focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none">
+              Save changes
+            </button>
+
+            <button type="button"
+              class="text-body bg-neutral-secondary-medium box-border border border-default-medium hover:bg-neutral-tertiary-medium hover:text-heading focus:ring-4 focus:ring-neutral-tertiary shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none"
+              onclick="document.getElementById('editModal').close()">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    <script type="module" src="/js/add.js"></script>
+    <script src="/node_modules/flowbite/dist/flowbite.min.js"></script>
+</body>
+
+</html>

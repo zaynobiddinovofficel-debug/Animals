@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animals</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link href="/css/output.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="flex items-center justify-center h-[100vh]">
+      <form class="max-w-sm mx-auto" id="form">
+        <div class="mb-5">
+          <label
+            for="username"
+            class="block mb-2.5 text-sm font-medium text-heading"
+            >Your username</label
+          >
+          <input
+            type="tex"
+            name="username"
+            id="username"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+            placeholder="username"
+            required
+          />
+        </div>
+        <div class="mb-5">
+          <label
+            for="password"
+            class="block mb-2.5 text-sm font-medium text-heading"
+            >Your password</label
+          >
+          <input
+            name="password"
+            type="password"
+            id="password"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          class="text-white bg-brand box-border border border-transparent hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5 focus:outline-none w-full cursor-pointer"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+    <script type="module" src="/js/login.js"></script>
+    <script src="/node_modules/flowbite/dist/flowbite.min.js"></script>
+  </body>
+</html>
